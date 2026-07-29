@@ -255,20 +255,37 @@ ul{margin:0;padding:0;list-style:none;}
 .retrato__vazio small{display:block;font-family:var(--corpo);font-size:.9rem;color:#9FBAC2;margin-top:8px;line-height:1.4;}
 
 .carimbo{
-  position:absolute;left:-16px;bottom:44px;z-index:3;
-  background:var(--branco);color:var(--tinta);
-  border-radius:16px;padding:18px 22px;max-width:270px;
+  position:absolute;right:-14px;bottom:2px;z-index:3;
+  transform:rotate(-4deg);transform-origin:bottom right;
+  background:#FBF9F3;color:var(--tinta);
+  border-radius:12px;padding:14px 16px;max-width:230px;
   box-shadow:var(--sombra-forte);
+  border-top:3px solid var(--azul-900);
 }
-.carimbo__selo{
-  display:inline-block;font-family:var(--corpo);font-weight:800;font-size:.86rem;
-  letter-spacing:.14em;color:var(--alerta);border:2px solid var(--alerta);
-  padding:4px 10px;border-radius:6px;transform:rotate(-6deg);
-  position:relative;margin-bottom:12px;
+.carimbo__doc{
+  position:relative;background:#fff;border-radius:7px;overflow:hidden;
+  border:1px solid rgba(28,42,44,.12);padding:9px 11px 10px;
 }
-.carimbo__selo::after{content:"";position:absolute;left:6%;right:6%;top:52%;height:2px;background:var(--alerta);}
-.carimbo p{margin:0;font-size:1.02rem;line-height:1.4;font-weight:600;font-family:var(--display);}
-.carimbo span{display:block;margin-top:6px;font-size:.92rem;font-weight:400;color:var(--tinta-suave);font-family:var(--corpo);}
+.carimbo__doc-cabecalho{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:7px;}
+.carimbo__doc-orgao{font-family:var(--display);font-weight:800;font-size:.68rem;letter-spacing:.08em;color:var(--azul-900);}
+.carimbo__doc-protocolo{font-family:var(--corpo);font-size:.58rem;color:var(--tinta-suave);}
+.carimbo__doc-linha{height:5px;border-radius:3px;background:rgba(28,42,44,.09);margin-bottom:5px;}
+.carimbo__doc-linha--curta{width:60%;}
+.carimbo__doc-situacao{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-top:9px;padding-top:8px;border-top:1px dashed rgba(28,42,44,.16);
+  font-family:var(--corpo);font-size:.66rem;color:var(--tinta-suave);
+}
+.carimbo__doc-situacao strong{
+  position:relative;font-family:var(--corpo);font-weight:800;font-size:.72rem;
+  letter-spacing:.07em;color:var(--alerta);white-space:nowrap;
+}
+.carimbo__doc-situacao strong::after{
+  content:"";position:absolute;left:-4px;right:-4px;top:52%;height:2px;
+  background:var(--alerta);transform:rotate(-7deg);border-radius:2px;
+}
+.carimbo__texto{margin:12px 0 0;font-size:.88rem;line-height:1.35;font-weight:600;font-family:var(--display);}
+.carimbo__apoio{display:block;margin-top:5px;font-size:.8rem;font-weight:400;color:var(--tinta-suave);font-family:var(--corpo);}
 
 /* Barra de credibilidade sobreposta */
 .credibilidade{margin-top:-78px;position:relative;z-index:5;}
@@ -546,7 +563,7 @@ ul{margin:0;padding:0;list-style:none;}
   .credibilidade__caixa{grid-template-columns:1fr;}
   .credibilidade__item{border-right:0;border-bottom:1px solid var(--linha);padding:18px 22px;}
   .credibilidade__item:last-child{border-bottom:0;}
-  .carimbo{left:auto;right:12px;bottom:-22px;max-width:230px;padding:16px 18px;}
+  .carimbo{right:4px;bottom:2px;max-width:190px;padding:11px 13px;transform:rotate(-3deg);}
   .dor__botao{padding:20px;font-size:1.06rem;gap:13px;}
   .dor__resposta > div{padding:0 20px 22px;}
   .dores__apoio{flex-direction:column;align-items:flex-start;}
@@ -666,9 +683,20 @@ ul{margin:0;padding:0;list-style:none;}
         </div>
       </div>
       <div class="carimbo">
-        <span class="carimbo__selo">INDEFERIDO</span>
-        <p>Uma negativa do INSS não é o fim da história.</p>
-        <span>A maioria dos pedidos negados injustamente pode ser revista.</span>
+        <div class="carimbo__doc">
+          <div class="carimbo__doc-cabecalho">
+            <span class="carimbo__doc-orgao">INSS</span>
+            <span class="carimbo__doc-protocolo">Comunicado nº 000.000</span>
+          </div>
+          <div class="carimbo__doc-linha"></div>
+          <div class="carimbo__doc-linha carimbo__doc-linha--curta"></div>
+          <div class="carimbo__doc-situacao">
+            <span>Situação do pedido</span>
+            <strong>INDEFERIDO</strong>
+          </div>
+        </div>
+        <p class="carimbo__texto">Uma negativa do INSS não é o fim da história.</p>
+        <span class="carimbo__apoio">A maioria dos pedidos negados injustamente pode ser revista.</span>
       </div>
     </div>
   </div>
@@ -684,7 +712,7 @@ ul{margin:0;padding:0;list-style:none;}
       </div>
       <div class="credibilidade__item">
         <span class="credibilidade__icone"><svg aria-hidden="true"><use href="#i-conversa"></use></svg></span>
-        <div><strong>Sem “advoguês”</strong><span>Explicamos em linguagem simples</span></div>
+        <div><strong>Sem linguagem complicada</strong><span>Explicamos em linguagem simples</span></div>
       </div>
       <div class="credibilidade__item">
         <span class="credibilidade__icone"><svg aria-hidden="true"><use href="#i-pin"></use></svg></span>
@@ -925,7 +953,7 @@ ul{margin:0;padding:0;list-style:none;}
         <span class="diferencial__marca"><svg aria-hidden="true"><use href="#i-conversa"></use></svg></span>
         <div>
           <h3>Linguagem simples</h3>
-          <p>Explicamos o seu processo de um jeito que você entende, sem “advoguês”.</p>
+          <p>Explicamos o seu processo de um jeito que você entende, sem linguagem complicada.</p>
         </div>
       </div>
       <div class="diferencial revelar">
