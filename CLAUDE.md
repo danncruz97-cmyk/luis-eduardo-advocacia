@@ -67,9 +67,8 @@ in the script; add that class to new sections/cards to keep the entrance animati
 
 These were never provided and still hold placeholder values — don't treat them as real, and flag
 if asked to "finalize" or "launch" the site:
-- Domain: `https://www.seudominio.com.br/` (canonical URL, OG tags, JSON-LD `url`)
-- Email: `contato@seudominio.com.br` (footer + JSON-LD)
-- `politica-de-privacidade.html`, linked from the footer, does not exist yet.
+- Email: `contato@seudominio.com.br` in the JSON-LD `email` field (index.html) — the footer's
+  visible email (`luisadv9@gmail.com`) is real; only this structured-data field is stale.
 
 The office address is now real: `R. Dr. Júlio de Melo, 102 - An 1 - Centro, Petrolina - PE,
 56302-150` (footer + JSON-LD). The office also has physical presence in Km 25 — Projeto Maria
